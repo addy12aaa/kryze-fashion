@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { FABRIC_PILLARS } from '../data/products';
 import { FabricFilter } from '../types';
 
@@ -17,63 +17,54 @@ export const FabricShowcase: React.FC<FabricShowcaseProps> = ({ onSelectFabric }
   return (
     <section
       id="fabrics"
-      className="bg-charcoal border-b border-line py-20 sm:py-28"
+      className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
-          <p className="text-[10px] tracking-[0.36em] uppercase text-gold font-medium mb-3">
-            Provenance & Purity
-          </p>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light text-ivory leading-[1.05]">
-            Only The World’s <span className="italic gold-gradient-text">Finest Cloths</span>
-          </h2>
-          <p className="mt-4 text-xs sm:text-sm text-ash leading-relaxed font-light">
-            Every Maison Kryze garment begins with raw natural nobility — hand-selected hides, sunlit European flax, and rare long-staple Egyptian cotton engineered for all seasons.
-          </p>
+      {/* Decorative Centered Section Header */}
+      <div className="text-center mb-10 sm:mb-12">
+        <div className="flex items-center justify-center gap-4 mb-3">
+          <span className="h-[1px] w-12 sm:w-28 bg-gradient-to-r from-transparent to-gold/60" />
+          <span className="text-[10px] sm:text-[11px] tracking-[0.34em] uppercase text-gold font-medium">
+            Our Signature Collections
+          </span>
+          <span className="h-[1px] w-12 sm:w-28 bg-gradient-to-l from-transparent to-gold/60" />
         </div>
+        <h2 className="font-display text-3xl sm:text-5xl font-light text-ivory">
+          Crafted for a Luxurious Life
+        </h2>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {FABRIC_PILLARS.map((pillar) => (
-            <button
-              key={pillar.id}
-              type="button"
-              onClick={() => handleSelect(pillar.filter)}
-              className="group bg-noir border border-line hover:border-gold/70 transition-all duration-500 text-left flex flex-col overflow-hidden"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden bg-espresso">
-                <img
-                  src={pillar.image}
-                  alt={pillar.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top brightness-[0.82] transition-transform duration-1000 group-hover:scale-105 group-hover:brightness-95"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-noir via-transparent to-transparent" />
-                <span className="absolute top-4 left-4 font-crest text-sm tracking-[0.2em] text-gold bg-noir/75 backdrop-blur-sm border border-gold/30 px-3 py-1">
-                  {pillar.no}
-                </span>
+      {/* 4 Rounded Portrait Pillar Cards: LEATHER, LINEN, COTTON, PREMIUM */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6">
+        {FABRIC_PILLARS.map((pillar) => (
+          <button
+            key={pillar.id}
+            type="button"
+            onClick={() => handleSelect(pillar.filter)}
+            className="group relative aspect-[3/4] rounded-xl overflow-hidden border border-gold/20 hover:border-gold/70 bg-charcoal text-left transition-all duration-500"
+          >
+            <img
+              src={pillar.image}
+              alt={pillar.title}
+              loading="lazy"
+              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 brightness-[0.86] group-hover:brightness-95"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-noir/92 via-noir/25 to-transparent" />
+
+            <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-2">
+              <div>
+                <h3 className="font-crest text-base sm:text-xl tracking-[0.14em] text-ivory group-hover:text-gold transition-colors">
+                  {pillar.title}
+                </h3>
+                <p className="text-[10px] sm:text-[11px] text-ivory/75 mt-1 font-light">
+                  {pillar.tagline}
+                </p>
               </div>
-
-              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
-                <div>
-                  <p className="text-[10px] tracking-[0.26em] uppercase text-gold/90 mb-2">
-                    {pillar.origin} · {pillar.spec}
-                  </p>
-                  <h3 className="font-display text-3xl text-ivory font-light leading-tight group-hover:text-gold transition-colors">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 text-xs text-ash leading-relaxed font-light">
-                    {pillar.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-line flex items-center justify-between text-[10px] tracking-[0.26em] uppercase text-ivory/85 group-hover:text-gold transition-colors">
-                  <span>Explore {pillar.filter}</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
-              </div>
-            </button>
-          ))}
-        </div>
+              <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-ivory/45 group-hover:border-gold group-hover:bg-gold group-hover:text-noir text-ivory flex items-center justify-center shrink-0 transition-all">
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
+          </button>
+        ))}
       </div>
     </section>
   );

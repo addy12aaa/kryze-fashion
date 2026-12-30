@@ -11,11 +11,10 @@ import {
 import { PRODUCTS } from './data/products';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { MarqueeStrip } from './components/MarqueeStrip';
+import { DualHouseCards } from './components/DualHouseCards';
 import { FabricShowcase } from './components/FabricShowcase';
 import { CatalogSection } from './components/CatalogSection';
-import { BrandStory } from './components/BrandStory';
-import { ReviewsSection } from './components/ReviewsSection';
+import { LifestyleBanner } from './components/LifestyleBanner';
 import { NewsletterFooter } from './components/NewsletterFooter';
 import { CartDrawer } from './components/CartDrawer';
 import { WishlistDrawer } from './components/WishlistDrawer';
@@ -168,6 +167,7 @@ export function App() {
       <Navbar
         activeCategory={activeCategory}
         onSelectCategory={setActiveCategory}
+        onSelectFabric={setActiveFabric}
         cartCount={cartCount}
         wishlistCount={wishlistIds.length}
         currency={currency}
@@ -180,7 +180,10 @@ export function App() {
 
       <main className="flex-1">
         <Hero onSelectCategory={setActiveCategory} />
-        <MarqueeStrip />
+        <DualHouseCards
+          onSelectCategory={setActiveCategory}
+          onSelectFabric={setActiveFabric}
+        />
         <FabricShowcase onSelectFabric={setActiveFabric} />
         <CatalogSection
           products={PRODUCTS}
@@ -194,8 +197,7 @@ export function App() {
           onQuickView={setQuickViewProduct}
           onAddToCart={handleAddToCart}
         />
-        <BrandStory />
-        <ReviewsSection />
+        <LifestyleBanner />
       </main>
 
       <NewsletterFooter

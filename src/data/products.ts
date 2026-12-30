@@ -5,44 +5,92 @@ export const HERO_MEDIA = {
   women: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85',
   atelier: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1800&q=85',
   showcase: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1600&q=85',
+  lifestyle: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1800&q=85',
 };
+
+export const HERO_SLIDES = [
+  {
+    id: '01',
+    code: '01 / 04',
+    eyebrow: 'K R Y Z E',
+    titleTop: 'Luxury',
+    titleBottom: 'Beyond Time',
+    subtitle: 'Premium Fashion for the Modern You.',
+    tags: 'Classic  •  Elegant  •  Exclusive',
+    image:
+      'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1800&q=85',
+    target: 'all' as const,
+  },
+  {
+    id: '02',
+    code: '02 / 04',
+    eyebrow: 'PURE LEATHER HOUSE',
+    titleTop: 'Forged in',
+    titleBottom: 'Tuscan Hide',
+    subtitle: 'Vegetable-tanned full-grain jackets engineered for generations.',
+    tags: 'Full-Grain  •  Hand-Cut  •  Numbered',
+    image:
+      'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&w=1800&q=85',
+    target: 'men' as const,
+  },
+  {
+    id: '03',
+    code: '03 / 04',
+    eyebrow: 'WOMEN’S COUTURE',
+    titleTop: 'Grace in',
+    titleBottom: 'Every Detail',
+    subtitle: 'Mulberry silk, tailored leather & crisp Giza cotton elegance.',
+    tags: 'Silk  •  Tailored  •  Timeless',
+    image:
+      'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85',
+    target: 'women' as const,
+  },
+  {
+    id: '04',
+    code: '04 / 04',
+    eyebrow: 'SUMMER HERITAGE',
+    titleTop: 'Breathe',
+    titleBottom: 'Pure Luxury',
+    subtitle: 'Certified Belgian flax linen & extra-long-staple Egyptian cotton.',
+    tags: 'Linen  •  Cotton  •  All Season',
+    image:
+      'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1800&q=85',
+    target: 'men' as const,
+  },
+];
 
 export const FABRIC_PILLARS = [
   {
     id: 'leather',
-    no: 'I',
-    title: 'Pure Full-Grain Leather',
-    origin: 'Tuscany, Italy',
-    spec: 'Vegetable-Tanned · Hand-Burnished',
-    description:
-      'Supple, unblemished calfskin and lambskin tanned slowly over forty days with natural oak bark. Ages with a deep, aristocratic patina unique to its wearer.',
+    title: 'LEATHER',
+    tagline: 'Pure Leather. Timeless Class.',
     image:
-      'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&w=900&q=85',
     filter: 'Pure Leather' as const,
   },
   {
     id: 'linen',
-    no: 'II',
-    title: 'Pure Belgian Linen',
-    origin: 'Flanders, Belgium',
-    spec: '210 GSM · Breathable Summer Weave',
-    description:
-      'Woven exclusively from long-staple flax harvested along the Lys River. Naturally temperature-regulating with an effortless drape tailored for Riviera summers.',
+    title: 'LINEN',
+    tagline: 'Breathe Luxury. Feel Fresh.',
     image:
-      'https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85',
     filter: 'Belgian Linen' as const,
   },
   {
     id: 'cotton',
-    no: 'III',
-    title: 'Giza Egyptian Cotton',
-    origin: 'Nile Delta, Egypt',
-    spec: '160-240 GSM · Extra-Long Staple',
-    description:
-      'Silky, luminous, and extraordinarily crisp against the skin. Spun from the rarest hand-picked Giza fibers for shirts and tailored summer essentials that stay cool all day.',
+    title: 'COTTON',
+    tagline: 'Pure Comfort. Pure Style.',
     image:
-      'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=85',
     filter: 'Egyptian Cotton' as const,
+  },
+  {
+    id: 'premium',
+    title: 'PREMIUM',
+    tagline: 'Exclusive Designs.',
+    image:
+      'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85',
+    filter: 'Cashmere & Silk' as const,
   },
 ];
 
