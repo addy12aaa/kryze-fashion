@@ -1,26 +1,27 @@
 import React from 'react';
 
 const ITEMS = [
-  'Complimentary Global Express Shipping',
-  'Designed For Every Silhouette · XXS–3XL',
-  'GOTS-Certified Organic Fabrics',
-  '30-Day Effortless Returns',
-  'Small-Batch Artisanal Craft',
-  'Carbon-Neutral Packaging',
+  'Pure Tuscan Full-Grain Leather',
+  '100% Belgian Flax Linen',
+  'Giza 45 Egyptian Cotton',
+  'Grade-6A Mulberry Silk',
+  'Inner Mongolian Cashmere',
+  'Individually Numbered Editions',
+  'Complimentary Bespoke Alterations',
 ];
 
 export const MarqueeStrip: React.FC = () => {
   const repeated = [...ITEMS, ...ITEMS];
 
   return (
-    <div className="bg-obsidian text-porcelain/90 border-y border-white/10 overflow-hidden py-3.5 select-none">
+    <div className="bg-[#060605] border-y border-line overflow-hidden py-4 select-none">
       <div className="flex w-max animate-marquee marquee-track">
         {repeated.map((text, idx) => (
-          <div key={idx} className="flex items-center gap-8 px-6 whitespace-nowrap">
-            <span className="text-[11px] tracking-[0.2em] uppercase font-medium">
+          <div key={idx} className="flex items-center gap-10 px-8 whitespace-nowrap">
+            <span className="font-crest text-[10px] tracking-[0.3em] uppercase text-ivory/80">
               {text}
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0" />
+            <span className="text-gold text-xs">◆</span>
           </div>
         ))}
       </div>

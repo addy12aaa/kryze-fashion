@@ -7,8 +7,8 @@ import {
   Ruler,
   Check,
   ChevronDown,
-  Truck,
-  RotateCcw,
+  ShieldCheck,
+  MapPin,
 } from 'lucide-react';
 import { ColorOption, CurrencyCode, Product } from '../types';
 import { formatPrice } from '../utils/currency';
@@ -60,42 +60,42 @@ export const ProductQuickView: React.FC<ProductQuickViewProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
       <div
-        className="fixed inset-0 bg-obsidian/55 backdrop-blur-sm animate-fade-in"
+        className="fixed inset-0 bg-black/80 backdrop-blur-sm animate-fade-in"
         onClick={onClose}
       />
 
-      <div className="relative bg-porcelain w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl animate-scale-in z-10 grid grid-cols-1 md:grid-cols-2">
+      <div className="relative bg-charcoal border border-gold/30 w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl animate-scale-in z-10 grid grid-cols-1 md:grid-cols-2">
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close product preview"
-          className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-porcelain/90 text-obsidian hover:bg-obsidian hover:text-white flex items-center justify-center transition-colors shadow-md"
+          aria-label="Close"
+          className="absolute top-3 right-3 z-20 w-9 h-9 bg-noir/80 border border-line text-ivory hover:text-gold hover:border-gold flex items-center justify-center transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Left Image Gallery */}
-        <div className="bg-stonewarm flex flex-col">
+        <div className="bg-noir flex flex-col border-b md:border-b-0 md:border-r border-line">
           <div className="relative aspect-[3/4] md:flex-1 overflow-hidden">
             <img
               src={images[activeImageIdx]}
               alt={product.name}
               className="w-full h-full object-cover object-top"
             />
-            {product.badge && (
-              <span className="absolute top-4 left-4 px-2.5 py-1 bg-obsidian text-porcelain text-[10px] tracking-[0.16em] uppercase font-semibold">
-                {product.badge}
-              </span>
-            )}
+            <span className="absolute top-4 left-4 font-crest text-[10px] tracking-[0.22em] px-3 py-1 bg-noir/85 text-gold border border-gold/40">
+              {product.editionNo}
+            </span>
           </div>
-          <div className="flex gap-2 p-3 bg-white border-t border-hairline">
+          <div className="flex gap-2 p-3 bg-noir border-t border-line">
             {images.map((img, i) => (
               <button
                 key={i}
                 type="button"
                 onClick={() => setActiveImageIdx(i)}
-                className={`w-14 h-16 overflow-hidden border-2 transition-colors ${
-                  activeImageIdx === i ? 'border-obsidian' : 'border-transparent opacity-65 hover:opacity-100'
+                className={`w-14 h-16 overflow-hidden border transition-colors ${
+                  activeImageIdx === i
+                    ? 'border-gold opacity-100'
+                    : 'border-line opacity-50 hover:opacity-100'
                 }`}
               >
                 <img src={img} alt="" className="w-full h-full object-cover object-top" />
@@ -107,45 +107,42 @@ export const ProductQuickView: React.FC<ProductQuickViewProps> = ({
         {/* Right Details */}
         <div className="p-6 sm:p-8 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between gap-2 text-[10px] tracking-[0.18em] uppercase text-graphite font-semibold">
+            <div className="flex items-center justify-between gap-2 text-[9px] tracking-[0.24em] uppercase text-gold font-medium">
               <span>
-                {product.customerType} · {product.category}
+                {product.category === 'men' ? 'Men’s Maison' : 'Women’s Maison'} · {product.fabricType}
               </span>
-              <span>SKU: {product.sku}</span>
+              <span className="text-ash">{product.sku}</span>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-4xl font-medium text-obsidian mt-2 leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-light text-ivory mt-2 leading-tight">
               {product.name}
             </h2>
-            <p className="text-xs text-graphite mt-1">{product.subtitle}</p>
+            <p className="text-xs text-ash mt-1 font-light">{product.subtitle}</p>
 
-            {/* Price & Rating */}
-            <div className="mt-4 flex items-center justify-between pb-4 border-b border-hairline">
-              <div className="flex items-baseline gap-2.5">
-                <span className="text-2xl font-semibold text-obsidian">
-                  {formatPrice(product.priceUSD, currency)}
-                </span>
-                {product.compareAtPriceUSD && (
-                  <span className="text-sm text-graphite line-through">
-                    {formatPrice(product.compareAtPriceUSD, currency)}
-                  </span>
-                )}
-              </div>
-              <div className="flex items-center gap-1.5 text-xs">
-                <Star className="w-3.5 h-3.5 fill-terracotta text-terracotta" />
-                <span className="font-semibold">{product.rating}</span>
-                <span className="text-graphite">({product.reviewsCount})</span>
+            <div className="mt-4 flex items-center justify-between pb-4 border-b border-line">
+              <span className="text-2xl tracking-wider text-gold font-medium">
+                {formatPrice(product.priceUSD, currency)}
+              </span>
+              <div className="flex items-center gap-1.5 text-xs text-ivory/85">
+                <Star className="w-3.5 h-3.5 fill-gold text-gold" />
+                <span>{product.rating.toFixed(1)}</span>
+                <span className="text-ash">({product.reviewsCount})</span>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-graphite leading-relaxed mt-4">
+            <p className="text-xs sm:text-sm text-ash leading-relaxed mt-4 font-light">
               {product.description}
             </p>
 
+            <div className="mt-3 flex items-center gap-2 text-[11px] text-ivory/80">
+              <MapPin className="w-3.5 h-3.5 text-gold" strokeWidth={1.5} />
+              <span>{product.origin}</span>
+            </div>
+
             {/* Color Picker */}
             <div className="mt-5">
-              <p className="text-[11px] tracking-[0.14em] uppercase font-semibold text-obsidian mb-2">
-                Color: <span className="font-normal text-graphite">{selectedColor.name}</span>
+              <p className="text-[10px] tracking-[0.22em] uppercase text-ivory mb-2">
+                Shade: <span className="text-gold">{selectedColor.name}</span>
               </p>
               <div className="flex gap-2.5">
                 {product.colors.map((color) => (
@@ -156,8 +153,8 @@ export const ProductQuickView: React.FC<ProductQuickViewProps> = ({
                     aria-label={color.name}
                     className={`w-7 h-7 rounded-full border transition-all ${
                       selectedColor.name === color.name
-                        ? 'ring-2 ring-offset-2 ring-obsidian scale-105 border-black/30'
-                        : 'border-black/20 hover:scale-105'
+                        ? 'ring-2 ring-offset-2 ring-offset-charcoal ring-gold scale-105 border-gold'
+                        : 'border-white/25 hover:scale-105'
                     }`}
                     style={{ backgroundColor: color.hex }}
                   />
@@ -168,63 +165,61 @@ export const ProductQuickView: React.FC<ProductQuickViewProps> = ({
             {/* Size Picker */}
             <div className="mt-5">
               <div className="flex items-center justify-between mb-2">
-                <p className="text-[11px] tracking-[0.14em] uppercase font-semibold text-obsidian">
-                  Size: <span className="font-normal text-graphite">{selectedSize}</span>
+                <p className="text-[10px] tracking-[0.22em] uppercase text-ivory">
+                  Size: <span className="text-gold">{selectedSize}</span>
                 </p>
                 <button
                   type="button"
                   onClick={() => setShowSizeGuide((s) => !s)}
-                  className="inline-flex items-center gap-1 text-[11px] text-terracotta hover:underline"
+                  className="inline-flex items-center gap-1 text-[10px] tracking-[0.16em] uppercase text-gold hover:underline"
                 >
                   <Ruler className="w-3.5 h-3.5" />
                   Size Guide
                 </button>
               </div>
-
               <div className="flex flex-wrap gap-2">
                 {product.sizes.map((size) => (
                   <button
                     key={size}
                     type="button"
                     onClick={() => setSelectedSize(size)}
-                    className={`min-w-[44px] px-3 py-2 text-xs font-medium border transition-colors ${
+                    className={`min-w-[44px] px-3 py-2 text-xs border transition-colors ${
                       selectedSize === size
-                        ? 'bg-obsidian text-porcelain border-obsidian'
-                        : 'bg-white border-hairline text-obsidian hover:border-obsidian'
+                        ? 'bg-gold text-noir border-gold font-semibold'
+                        : 'border-line text-ivory hover:border-gold'
                     }`}
                   >
                     {size}
                   </button>
                 ))}
               </div>
-
               {showSizeGuide && (
-                <div className="mt-3 p-3 bg-stonewarm text-[11px] text-obsidian space-y-1 animate-fade-in">
-                  <p className="font-semibold uppercase tracking-wider text-[10px]">
-                    KRYZE Standard Fit Guide
+                <div className="mt-3 p-3 bg-noir border border-line text-[11px] text-ash space-y-1">
+                  <p className="text-gold uppercase tracking-[0.2em] text-[9px]">
+                    Atelier Fit Measurements
                   </p>
-                  <p>XS: Chest 34–36" · S: 36–38" · M: 38–40" · L: 40–42" · XL: 42–45"</p>
-                  <p className="text-graphite">Kids sizing runs true to age with growth ease.</p>
+                  <p>S / 38: Chest 38" · M / 40: Chest 40" · L / 42: Chest 42" · XL / 44: Chest 44"</p>
+                  <p>Complimentary private tailoring credit included on all orders.</p>
                 </div>
               )}
             </div>
 
             {/* Accordions */}
-            <div className="mt-6 border-t border-hairline divide-y divide-hairline">
+            <div className="mt-6 border-t border-line divide-y divide-line">
               <button
                 type="button"
                 onClick={() => setOpenAccordion(openAccordion === 'fabric' ? null : 'fabric')}
-                className="w-full py-3 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-obsidian"
+                className="w-full py-3 flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-ivory"
               >
-                <span>Fabric & Care</span>
+                <span>Cloth & Care</span>
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform ${
+                  className={`w-4 h-4 text-gold transition-transform ${
                     openAccordion === 'fabric' ? 'rotate-180' : ''
                   }`}
                 />
               </button>
               {openAccordion === 'fabric' && (
-                <div className="pb-3 text-xs text-graphite space-y-1">
+                <div className="pb-3 text-xs text-ash space-y-1 font-light">
                   <p>{product.fabric}</p>
                   <p>{product.care}</p>
                 </div>
@@ -233,31 +228,30 @@ export const ProductQuickView: React.FC<ProductQuickViewProps> = ({
               <button
                 type="button"
                 onClick={() => setOpenAccordion(openAccordion === 'fit' ? null : 'fit')}
-                className="w-full py-3 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-obsidian"
+                className="w-full py-3 flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-ivory"
               >
-                <span>Fit & Sizing Notes</span>
+                <span>Tailoring & Fit</span>
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform ${
+                  className={`w-4 h-4 text-gold transition-transform ${
                     openAccordion === 'fit' ? 'rotate-180' : ''
                   }`}
                 />
               </button>
               {openAccordion === 'fit' && (
-                <p className="pb-3 text-xs text-graphite">{product.fit}</p>
+                <p className="pb-3 text-xs text-ash font-light">{product.fit}</p>
               )}
             </div>
           </div>
 
-          {/* Actions */}
           <div className="mt-6 space-y-3">
             <div className="flex gap-2.5">
               <button
                 type="button"
                 onClick={handleAdd}
-                className={`flex-1 py-4 text-xs tracking-[0.18em] uppercase font-semibold transition-colors flex items-center justify-center gap-2 ${
+                className={`flex-1 py-4 text-[10px] tracking-[0.26em] uppercase font-semibold transition-colors flex items-center justify-center gap-2 ${
                   added
-                    ? 'bg-olive text-white'
-                    : 'bg-obsidian text-porcelain hover:bg-terracotta'
+                    ? 'bg-ivory text-noir'
+                    : 'bg-gold text-noir hover:bg-gold-light'
                 }`}
               >
                 {added ? (
@@ -268,34 +262,27 @@ export const ProductQuickView: React.FC<ProductQuickViewProps> = ({
                 ) : (
                   <>
                     <ShoppingBag className="w-4 h-4" />
-                    Add To Bag
+                    Acquire Piece
                   </>
                 )}
               </button>
               <button
                 type="button"
                 onClick={() => onToggleWishlist(product.id)}
-                aria-label="Toggle wishlist"
+                aria-label="Save piece"
                 className={`w-14 border flex items-center justify-center transition-colors ${
                   isWishlisted
-                    ? 'bg-terracotta text-white border-terracotta'
-                    : 'border-hairline text-obsidian hover:border-obsidian'
+                    ? 'bg-gold text-noir border-gold'
+                    : 'border-line text-ivory hover:border-gold hover:text-gold'
                 }`}
               >
                 <Heart className="w-4 h-4" fill={isWishlisted ? 'currentColor' : 'none'} />
               </button>
             </div>
-
-            <div className="flex items-center justify-center gap-5 text-[11px] text-graphite pt-1">
-              <span className="inline-flex items-center gap-1.5">
-                <Truck className="w-3.5 h-3.5 text-terracotta" />
-                Free express over $150
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <RotateCcw className="w-3.5 h-3.5 text-terracotta" />
-                30-day returns
-              </span>
-            </div>
+            <p className="text-[10px] tracking-[0.16em] uppercase text-center text-ash flex items-center justify-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-gold" />
+              Certificate of authenticity & white-glove delivery included
+            </p>
           </div>
         </div>
       </div>

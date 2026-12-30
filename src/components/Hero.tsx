@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { HERO_SLIDES } from '../data/products';
+import React, { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { HERO_MEDIA } from '../data/products';
 import { CategorySlug } from '../types';
 
 interface HeroProps {
@@ -8,135 +8,114 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onSelectCategory }) => {
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [hoveredSide, setHoveredSide] = useState<'men' | 'women' | null>(null);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 7000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const slide = HERO_SLIDES[activeSlide];
-
-  const handleExplore = (cat: CategorySlug) => {
+  const enterHouse = (cat: 'men' | 'women') => {
     onSelectCategory(cat);
-    const el = document.getElementById('catalog');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById('collection');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
     <section
       id="top"
-      className="relative w-full h-[78vh] min-h-[540px] max-h-[860px] overflow-hidden bg-obsidian"
+      className="relative w-full h-[84vh] min-h-[600px] max-h-[900px] overflow-hidden bg-noir"
     >
-      {/* Background Slides */}
-      {HERO_SLIDES.map((s, idx) => (
-        <div
-          key={s.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            idx === activeSlide ? 'opacity-100 z-0' : 'opacity-0 pointer-events-none'
-          }`}
+      {/* Monumental Split Curtain — ONLY MEN & WOMEN */}
+      <div className="w-full h-full flex flex-col sm:flex-row">
+        {/* LEFT: MEN'S MAISON */}
+        <button
+          type="button"
+          onClick={() => enterHouse('men')}
+          onMouseEnter={() => setHoveredSide('men')}
+          onMouseLeave={() => setHoveredSide(null)}
+          className={`relative overflow-hidden text-left group transition-all duration-700 ease-out focus:outline-none h-1/2 sm:h-full border-b sm:border-b-0 sm:border-r border-gold/25 ${
+            hoveredSide === 'men'
+              ? 'sm:w-[57%]'
+              : hoveredSide === 'women'
+              ? 'sm:w-[43%]'
+              : 'sm:w-1/2'
+          } w-full`}
         >
           <img
-            src={s.image}
-            alt={`${s.title} ${s.italicWord}`}
-            className={`w-full h-full object-cover object-center transition-transform duration-[7000ms] ease-out ${
-              idx === activeSlide ? 'scale-105' : 'scale-100'
-            }`}
+            src={HERO_MEDIA.men}
+            alt="Maison Kryze Men's Tailoring"
+            className="w-full h-full object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-105 brightness-[0.72] group-hover:brightness-[0.82]"
           />
-          {/* Rich editorial gradient scrim for crystal-clear typography */}
-          <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/35 to-obsidian/15 sm:bg-gradient-to-r sm:from-obsidian/80 sm:via-obsidian/40 sm:to-transparent" />
-        </div>
-      ))}
+          <div className="absolute inset-0 bg-gradient-to-t from-noir/90 via-noir/25 to-noir/35" />
 
-      {/* Content Container */}
-      <div className="relative z-10 max-w-[1440px] mx-auto h-full px-4 sm:px-6 lg:px-10 flex flex-col justify-end sm:justify-center pb-14 sm:pb-0">
-        <div key={slide.id} className="max-w-xl xl:max-w-2xl animate-fade-in-up">
-          <div className="flex items-center gap-3 mb-4 sm:mb-5">
-            <span className="w-8 h-[1px] bg-terracotta" />
-            <span className="text-[11px] sm:text-xs tracking-[0.22em] uppercase text-porcelain/90 font-medium">
-              {slide.eyebrow}
+          <div className="absolute inset-x-0 bottom-7 sm:bottom-12 px-6 sm:px-10 lg:px-14 flex items-end justify-between">
+            <div>
+              <p className="text-[10px] tracking-[0.3em] uppercase text-gold font-medium mb-1.5">
+                House I · Menswear
+              </p>
+              <h2 className="font-crest text-3xl sm:text-4xl lg:text-5xl tracking-[0.18em] text-ivory font-normal">
+                MEN
+              </h2>
+              <p className="text-xs text-ivory/70 mt-1.5 font-light tracking-wide">
+                Pure Leather · Belgian Linen · Cashmere Tailoring
+              </p>
+            </div>
+            <span className="hidden md:flex items-center gap-2 text-[10px] tracking-[0.26em] uppercase text-gold border-b border-gold/50 pb-1 group-hover:gap-3 transition-all">
+              Enter
+              <ArrowRight className="w-3.5 h-3.5" />
             </span>
           </div>
+        </button>
 
-          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-[84px] text-porcelain font-normal leading-[0.98] tracking-[-0.02em]">
-            {slide.title}
-            <br />
-            <span className="italic font-light text-porcelain/95">
-              {slide.italicWord}
+        {/* RIGHT: WOMEN'S MAISON */}
+        <button
+          type="button"
+          onClick={() => enterHouse('women')}
+          onMouseEnter={() => setHoveredSide('women')}
+          onMouseLeave={() => setHoveredSide(null)}
+          className={`relative overflow-hidden text-left group transition-all duration-700 ease-out focus:outline-none h-1/2 sm:h-full ${
+            hoveredSide === 'women'
+              ? 'sm:w-[57%]'
+              : hoveredSide === 'men'
+              ? 'sm:w-[43%]'
+              : 'sm:w-1/2'
+          } w-full`}
+        >
+          <img
+            src={HERO_MEDIA.women}
+            alt="Maison Kryze Women's Couture"
+            className="w-full h-full object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-105 brightness-[0.72] group-hover:brightness-[0.82]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-noir/90 via-noir/25 to-noir/35" />
+
+          <div className="absolute inset-x-0 bottom-7 sm:bottom-12 px-6 sm:px-10 lg:px-14 flex items-end justify-between">
+            <div>
+              <p className="text-[10px] tracking-[0.3em] uppercase text-gold font-medium mb-1.5">
+                House II · Womenswear
+              </p>
+              <h2 className="font-crest text-3xl sm:text-4xl lg:text-5xl tracking-[0.18em] text-ivory font-normal">
+                WOMEN
+              </h2>
+              <p className="text-xs text-ivory/70 mt-1.5 font-light tracking-wide">
+                Mulberry Silk · Giza Cotton · Tailored Leather
+              </p>
+            </div>
+            <span className="hidden md:flex items-center gap-2 text-[10px] tracking-[0.26em] uppercase text-gold border-b border-gold/50 pb-1 group-hover:gap-3 transition-all">
+              Enter
+              <ArrowRight className="w-3.5 h-3.5" />
             </span>
-          </h1>
-
-          <p className="mt-5 sm:mt-6 text-sm sm:text-base lg:text-lg text-porcelain/80 font-light leading-relaxed max-w-lg">
-            {slide.subtitle}
-          </p>
-
-          <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={() => handleExplore(slide.targetCategory)}
-              className="group px-7 sm:px-8 py-3.5 sm:py-4 bg-porcelain text-obsidian text-xs tracking-[0.18em] uppercase font-semibold hover:bg-terracotta hover:text-white transition-all duration-300 flex items-center gap-2.5"
-            >
-              {slide.primaryCta}
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </button>
-            <a
-              href="#lookbook"
-              className="px-7 sm:px-8 py-3.5 sm:py-4 border border-porcelain/50 text-porcelain text-xs tracking-[0.18em] uppercase font-medium hover:bg-porcelain/15 backdrop-blur-sm transition-all duration-300"
-            >
-              {slide.secondaryCta}
-            </a>
           </div>
-        </div>
+        </button>
       </div>
 
-      {/* Bottom Controls Bar */}
-      <div className="absolute bottom-5 sm:bottom-8 inset-x-0 z-10">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between">
-          {/* Slide Progress Indicators */}
-          <div className="flex items-center gap-3">
-            {HERO_SLIDES.map((s, idx) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setActiveSlide(idx)}
-                aria-label={`Go to slide ${idx + 1}`}
-                className={`h-[2px] transition-all duration-500 ${
-                  idx === activeSlide
-                    ? 'w-12 sm:w-16 bg-porcelain'
-                    : 'w-5 sm:w-7 bg-porcelain/35 hover:bg-porcelain/65'
-                }`}
-              />
-            ))}
-            <span className="ml-2 text-[11px] tracking-[0.2em] text-porcelain/80 font-medium hidden sm:inline">
-              {slide.seasonTag}
-            </span>
-          </div>
-
-          {/* Prev / Next Arrows */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                setActiveSlide(
-                  (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
-                )
-              }
-              aria-label="Previous slide"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-porcelain/35 text-porcelain hover:bg-porcelain hover:text-obsidian transition-colors flex items-center justify-center backdrop-blur-sm"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length)}
-              aria-label="Next slide"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-porcelain/35 text-porcelain hover:bg-porcelain hover:text-obsidian transition-colors flex items-center justify-center backdrop-blur-sm"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
+      {/* Floating Center Royal Title Plaque */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-10 px-4">
+        <div className="text-center max-w-2xl px-6 sm:px-10 py-6 sm:py-8 bg-noir/40 backdrop-blur-[6px] border border-gold/25">
+          <p className="text-[9px] sm:text-[10px] tracking-[0.42em] uppercase text-gold mb-2 sm:mb-3">
+            Est. MMXXVI · Private Fashion House
+          </p>
+          <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-light text-ivory leading-[0.98] tracking-[0.02em]">
+            Crafted For <span className="italic gold-gradient-text font-normal">Royalty.</span>
+          </h1>
+          <p className="mt-2.5 sm:mt-3 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-ivory/75">
+            Only Two Houses · Men & Women
+          </p>
         </div>
       </div>
     </section>

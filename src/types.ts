@@ -1,16 +1,13 @@
-export type CurrencyCode = 'USD' | 'INR' | 'EUR' | 'GBP';
+export type CurrencyCode = 'INR' | 'USD' | 'EUR' | 'GBP';
 
-export type CustomerType = 'All' | 'Women' | 'Men' | 'Kids' | 'Unisex';
+export type CategorySlug = 'all' | 'men' | 'women';
 
-export type CategorySlug =
-  | 'all'
-  | 'new-in'
-  | 'women'
-  | 'men'
-  | 'kids'
-  | 'streetwear'
-  | 'footwear'
-  | 'accessories';
+export type FabricFilter =
+  | 'All'
+  | 'Pure Leather'
+  | 'Belgian Linen'
+  | 'Egyptian Cotton'
+  | 'Cashmere & Silk';
 
 export interface ColorOption {
   name: string;
@@ -19,14 +16,15 @@ export interface ColorOption {
 
 export interface Product {
   id: string;
+  editionNo: string;
   sku: string;
   name: string;
   subtitle: string;
-  category: Exclude<CategorySlug, 'all' | 'new-in'>;
-  customerType: Exclude<CustomerType, 'All'>;
+  category: 'men' | 'women';
+  fabricType: Exclude<FabricFilter, 'All'>;
+  season: 'All Season' | 'Summer' | 'Winter';
   priceUSD: number;
-  compareAtPriceUSD?: number;
-  badge?: 'NEW' | 'BESTSELLER' | 'LIMITED' | '-20%' | 'ESSENTIAL';
+  badge?: 'ATELIER' | 'LIMITED' | 'SIGNATURE' | 'BESPOKE';
   rating: number;
   reviewsCount: number;
   image: string;
@@ -35,10 +33,9 @@ export interface Product {
   sizes: string[];
   description: string;
   fabric: string;
+  origin: string;
   care: string;
   fit: string;
-  inStock: boolean;
-  isNew?: boolean;
   isFeatured?: boolean;
   tags: string[];
 }
@@ -51,27 +48,6 @@ export interface CartItem {
   quantity: number;
 }
 
-export interface HeroSlide {
-  id: string;
-  eyebrow: string;
-  title: string;
-  italicWord: string;
-  subtitle: string;
-  primaryCta: string;
-  secondaryCta: string;
-  targetCategory: CategorySlug;
-  image: string;
-  seasonTag: string;
-}
-
-export interface LookbookHotspot {
-  id: string;
-  productId: string;
-  xPercent: number;
-  yPercent: number;
-  label: string;
-}
-
 export interface CustomerReview {
   id: string;
   name: string;
@@ -80,5 +56,4 @@ export interface CustomerReview {
   rating: number;
   comment: string;
   productName: string;
-  date: string;
 }

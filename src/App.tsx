@@ -5,15 +5,15 @@ import {
   CategorySlug,
   ColorOption,
   CurrencyCode,
+  FabricFilter,
   Product,
 } from './types';
 import { PRODUCTS } from './data/products';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MarqueeStrip } from './components/MarqueeStrip';
-import { CategoryGrid } from './components/CategoryGrid';
+import { FabricShowcase } from './components/FabricShowcase';
 import { CatalogSection } from './components/CatalogSection';
-import { LookbookSection } from './components/LookbookSection';
 import { BrandStory } from './components/BrandStory';
 import { ReviewsSection } from './components/ReviewsSection';
 import { NewsletterFooter } from './components/NewsletterFooter';
@@ -24,18 +24,20 @@ import { SearchModal } from './components/SearchModal';
 import { CheckoutModal } from './components/CheckoutModal';
 import { AccountModal } from './components/AccountModal';
 
-const STORAGE_CART = 'kryze_cart_v1';
-const STORAGE_WISHLIST = 'kryze_wishlist_v1';
-const STORAGE_CURRENCY = 'kryze_currency_v1';
+const STORAGE_CART = 'kryze_royal_cart_v2';
+const STORAGE_WISHLIST = 'kryze_royal_wishlist_v2';
+const STORAGE_CURRENCY = 'kryze_royal_currency_v2';
 
 export function App() {
   const [activeCategory, setActiveCategory] = useState<CategorySlug>('all');
+  const [activeFabric, setActiveFabric] = useState<FabricFilter>('All');
+
   const [currency, setCurrency] = useState<CurrencyCode>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_CURRENCY) as CurrencyCode | null;
-      return saved && ['USD', 'INR', 'EUR', 'GBP'].includes(saved) ? saved : 'USD';
+      return saved && ['INR', 'USD', 'EUR', 'GBP'].includes(saved) ? saved : 'INR';
     } catch {
-      return 'USD';
+      return 'INR';
     }
   });
 
@@ -70,7 +72,7 @@ export function App() {
     try {
       localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [cart]);
 
@@ -78,7 +80,7 @@ export function App() {
     try {
       localStorage.setItem(STORAGE_WISHLIST, JSON.stringify(wishlistIds));
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [wishlistIds]);
 
@@ -86,7 +88,7 @@ export function App() {
     try {
       localStorage.setItem(STORAGE_CURRENCY, currency);
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [currency]);
 
@@ -111,7 +113,7 @@ export function App() {
         }
         return [...prev, { id: key, product, selectedSize, selectedColor, quantity: 1 }];
       });
-      showToast(`Added ${product.name} (${selectedSize}) to bag`);
+      showToast(`Added ${product.name} (${selectedSize}) to your bag`);
     },
     [showToast]
   );
@@ -136,10 +138,10 @@ export function App() {
         const exists = prev.includes(productId);
         const prod = PRODUCTS.find((p) => p.id === productId);
         if (exists) {
-          showToast(`Removed ${prod?.name ?? 'item'} from saved`);
+          showToast(`Removed ${prod?.name ?? 'piece'} from saved`);
           return prev.filter((id) => id !== productId);
         }
-        showToast(`Saved ${prod?.name ?? 'item'} to wishlist`);
+        showToast(`Saved ${prod?.name ?? 'piece'} to your wardrobe`);
         return [...prev, productId];
       });
     },
@@ -150,7 +152,7 @@ export function App() {
     (code: string) => {
       if (code.toUpperCase() === 'KRYZE15') {
         setPromoApplied(true);
-        showToast('Promo code KRYZE15 applied — 15% off!');
+        showToast('Private privilege KRYZE15 applied — 15% off');
         return true;
       }
       return false;
@@ -158,16 +160,11 @@ export function App() {
     [showToast]
   );
 
-  const handleOrderComplete = useCallback(() => {
-    setCart([]);
-    setPromoApplied(false);
-  }, []);
-
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const wishlistProducts = PRODUCTS.filter((p) => wishlistIds.includes(p.id));
 
   return (
-    <div className="min-h-screen bg-porcelain text-obsidian flex flex-col">
+    <div className="min-h-screen bg-noir text-ivory flex flex-col">
       <Navbar
         activeCategory={activeCategory}
         onSelectCategory={setActiveCategory}
@@ -184,20 +181,16 @@ export function App() {
       <main className="flex-1">
         <Hero onSelectCategory={setActiveCategory} />
         <MarqueeStrip />
-        <CategoryGrid onSelectCategory={setActiveCategory} />
+        <FabricShowcase onSelectFabric={setActiveFabric} />
         <CatalogSection
           products={PRODUCTS}
           activeCategory={activeCategory}
           onSelectCategory={setActiveCategory}
+          activeFabric={activeFabric}
+          onSelectFabric={setActiveFabric}
           currency={currency}
           wishlistIds={wishlistIds}
           onToggleWishlist={handleToggleWishlist}
-          onQuickView={setQuickViewProduct}
-          onAddToCart={handleAddToCart}
-        />
-        <LookbookSection
-          products={PRODUCTS}
-          currency={currency}
           onQuickView={setQuickViewProduct}
           onAddToCart={handleAddToCart}
         />
@@ -211,7 +204,6 @@ export function App() {
         onSelectCategory={setActiveCategory}
       />
 
-      {/* Interactive Drawers & Modals */}
       <CartDrawer
         isOpen={cartOpen}
         onClose={() => setCartOpen(false)}
@@ -260,7 +252,10 @@ export function App() {
         items={cart}
         currency={currency}
         promoApplied={promoApplied}
-        onOrderComplete={handleOrderComplete}
+        onOrderComplete={() => {
+          setCart([]);
+          setPromoApplied(false);
+        }}
       />
 
       <AccountModal
@@ -268,15 +263,14 @@ export function App() {
         onClose={() => setAccountOpen(false)}
       />
 
-      {/* Floating Toast Notification */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-obsidian text-porcelain px-5 py-3 shadow-2xl flex items-center gap-2.5 text-xs tracking-wide animate-fade-in-up max-w-[92vw]"
+          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-charcoal border border-gold/50 text-ivory px-5 py-3 shadow-2xl flex items-center gap-2.5 text-xs tracking-wide animate-fade-in-up max-w-[92vw]"
         >
-          <span className="w-5 h-5 rounded-full bg-olive flex items-center justify-center shrink-0">
-            <Check className="w-3 h-3 text-white" />
+          <span className="w-4 h-4 bg-gold text-noir flex items-center justify-center shrink-0">
+            <Check className="w-3 h-3" />
           </span>
           <span className="truncate">{toast}</span>
         </div>

@@ -7,18 +7,19 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+        crest: ['"Cinzel"', 'Georgia', 'serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        porcelain: '#FAFAF8',
-        stonewarm: '#F2F0EC',
-        obsidian: '#111110',
-        graphite: '#66635E',
-        hairline: '#E4E1DB',
-        terracotta: '#9E4A2C',
-        'terracotta-dark': '#7F381E',
-        olive: '#3E4638',
+        noir: '#090908',
+        charcoal: '#121110',
+        espresso: '#181614',
+        gold: '#C9A96E',
+        'gold-light': '#E3C992',
+        ivory: '#F4EFE6',
+        ash: '#9A9285',
+        line: 'rgba(201, 169, 110, 0.22)',
       },
       keyframes: {
         marquee: {
@@ -26,7 +27,7 @@ export default {
           '100%': { transform: 'translateX(-50%)' },
         },
         fadeInUp: {
-          '0%': { opacity: '0', transform: 'translateY(16px)' },
+          '0%': { opacity: '0', transform: 'translateY(18px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         fadeIn: {
@@ -47,12 +48,12 @@ export default {
         },
       },
       animation: {
-        marquee: 'marquee 32s linear infinite',
-        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
-        'fade-in': 'fadeIn 0.3s ease-out forwards',
-        'slide-in-right': 'slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-        'slide-in-left': 'slideInLeft 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-        'scale-in': 'scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        marquee: 'marquee 40s linear infinite',
+        'fade-in-up': 'fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'fade-in': 'fadeIn 0.35s ease-out forwards',
+        'slide-in-right': 'slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'slide-in-left': 'slideInLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'scale-in': 'scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
       },
     },
   },

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check, ArrowUp, Instagram, Globe } from 'lucide-react';
+import { ArrowRight, Check, ArrowUp, Crown, Globe } from 'lucide-react';
 import { CategorySlug, CurrencyCode } from '../types';
 import { CURRENCIES } from '../utils/currency';
 
@@ -26,43 +26,43 @@ export const NewsletterFooter: React.FC<NewsletterFooterProps> = ({
 
   const goCategory = (slug: CategorySlug) => {
     onSelectCategory(slug);
-    const el = document.getElementById('catalog');
+    const el = document.getElementById('collection');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <footer className="bg-porcelain border-t border-hairline">
-      {/* Newsletter Club Banner */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20 border-b border-hairline">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <footer className="bg-[#060605] border-t border-line">
+      {/* Private Registry */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-20 border-b border-line">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
-            <p className="text-[11px] tracking-[0.22em] uppercase text-terracotta font-semibold mb-2">
-              KRYZE Private Club
+            <p className="text-[10px] tracking-[0.36em] uppercase text-gold font-medium mb-3">
+              Private Client Registry
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium text-obsidian leading-tight">
-              Unlock <span className="italic font-light">15% Off</span> Your First Order
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-ivory leading-tight">
+              Receive <span className="italic gold-gradient-text">Private Invitations</span> & 15% Privilege
             </h2>
-            <p className="text-sm text-graphite mt-3 max-w-md">
-              Early access to limited seasonal drops, private archive sales, and editorial styling notes. No noise — ever.
+            <p className="text-xs sm:text-sm text-ash mt-3 max-w-md font-light">
+              Reserved access to numbered leather drops, summer linen capsules, and bespoke trunk shows.
             </p>
           </div>
 
           <div className="lg:col-span-6">
             {subscribed ? (
-              <div className="p-6 bg-stonewarm border border-olive/30 flex items-center gap-4 animate-fade-in">
-                <div className="w-10 h-10 rounded-full bg-olive text-white flex items-center justify-center shrink-0">
+              <div className="p-6 bg-charcoal border border-gold/50 flex items-center gap-4 animate-fade-in">
+                <div className="w-10 h-10 bg-gold text-noir flex items-center justify-center shrink-0">
                   <Check className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-obsidian">
-                    Welcome to the KRYZE Private Club.
+                  <p className="text-sm font-medium text-ivory">
+                    Welcome to the Maison Kryze Registry.
                   </p>
-                  <p className="text-xs text-graphite mt-1">
-                    Use promo code{' '}
-                    <span className="font-bold text-terracotta tracking-widest">
+                  <p className="text-xs text-ash mt-1">
+                    Present code{' '}
+                    <span className="font-semibold text-gold tracking-widest">
                       KRYZE15
                     </span>{' '}
-                    at checkout for 15% off your bag.
+                    in your bag for 15% private privilege.
                   </p>
                 </div>
               </div>
@@ -76,14 +76,14 @@ export const NewsletterFooter: React.FC<NewsletterFooterProps> = ({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  className="flex-1 px-5 py-4 bg-white border border-hairline text-sm text-obsidian placeholder:text-graphite/70 focus:outline-none focus:border-obsidian transition-colors"
+                  placeholder="Enter your private email"
+                  className="flex-1 px-5 py-4 bg-charcoal border border-line text-sm text-ivory placeholder:text-ash/70 focus:outline-none focus:border-gold transition-colors"
                 />
                 <button
                   type="submit"
-                  className="px-7 py-4 bg-obsidian text-porcelain text-xs tracking-[0.18em] uppercase font-semibold hover:bg-terracotta transition-colors flex items-center justify-center gap-2 shrink-0"
+                  className="px-7 py-4 bg-gold text-noir text-[10px] tracking-[0.26em] uppercase font-semibold hover:bg-gold-light transition-colors flex items-center justify-center gap-2 shrink-0"
                 >
-                  Join Now
+                  Request Access
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </form>
@@ -92,88 +92,86 @@ export const NewsletterFooter: React.FC<NewsletterFooterProps> = ({
         </div>
       </div>
 
-      {/* Main Footer Grid */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-10">
-        <div className="col-span-2 md:col-span-4 lg:col-span-4">
-          <span className="font-display text-3xl font-semibold tracking-[0.22em] text-obsidian">
-            KRYZE
-          </span>
-          <p className="mt-4 text-xs sm:text-sm text-graphite leading-relaxed max-w-xs">
-            A modern global fashion house crafted for women, men, kids, and the contemporary street. Timeless proportions, responsible fabrics, quiet confidence.
-          </p>
-          <div className="mt-6 flex items-center gap-3">
-            <a
-              href="#top"
-              aria-label="Instagram"
-              className="w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-porcelain transition-colors"
-            >
-              <Instagram className="w-4 h-4" />
-            </a>
-            <span className="text-[11px] tracking-[0.14em] uppercase text-graphite">
-              @kryze.official
+      {/* Main Footer Columns */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-16 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-10">
+        <div className="col-span-2 md:col-span-4 lg:col-span-5">
+          <div className="flex items-center gap-2.5">
+            <Crown className="w-4 h-4 text-gold" strokeWidth={1.5} />
+            <span className="font-crest text-2xl tracking-[0.32em] text-ivory">
+              KRYZE
             </span>
           </div>
+          <p className="mt-4 text-xs sm:text-sm text-ash leading-relaxed max-w-sm font-light">
+            A private luxury maison dedicated exclusively to Men’s and Women’s classic silhouettes — forged in pure leather, Belgian linen, Giza cotton, cashmere, and silk.
+          </p>
         </div>
 
         <div className="lg:col-span-2">
-          <h4 className="text-[11px] tracking-[0.2em] uppercase font-semibold text-obsidian mb-4">
-            Departments
+          <h4 className="font-crest text-[10px] tracking-[0.26em] uppercase text-gold mb-5">
+            The Houses
           </h4>
-          <ul className="space-y-2.5 text-xs text-graphite">
-            {[
-              { label: 'New Arrivals', slug: 'new-in' as CategorySlug },
-              { label: 'Women', slug: 'women' as CategorySlug },
-              { label: 'Men', slug: 'men' as CategorySlug },
-              { label: 'Streetwear', slug: 'streetwear' as CategorySlug },
-              { label: 'Kids', slug: 'kids' as CategorySlug },
-              { label: 'Footwear', slug: 'footwear' as CategorySlug },
-              { label: 'Accessories', slug: 'accessories' as CategorySlug },
-            ].map((item) => (
-              <li key={item.slug}>
-                <button
-                  type="button"
-                  onClick={() => goCategory(item.slug)}
-                  className="hover:text-terracotta transition-colors"
-                >
-                  {item.label}
-                </button>
-              </li>
-            ))}
+          <ul className="space-y-3 text-xs text-ash">
+            <li>
+              <button
+                type="button"
+                onClick={() => goCategory('men')}
+                className="hover:text-gold transition-colors"
+              >
+                Men’s Maison
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => goCategory('women')}
+                className="hover:text-gold transition-colors"
+              >
+                Women’s Maison
+              </button>
+            </li>
+            <li>
+              <a href="#fabrics" className="hover:text-gold transition-colors">
+                Signature Fabrics
+              </a>
+            </li>
+            <li>
+              <a href="#atelier" className="hover:text-gold transition-colors">
+                Private Atelier
+              </a>
+            </li>
           </ul>
         </div>
 
-        <div className="lg:col-span-3">
-          <h4 className="text-[11px] tracking-[0.2em] uppercase font-semibold text-obsidian mb-4">
-            Client Care
+        <div className="lg:col-span-2">
+          <h4 className="font-crest text-[10px] tracking-[0.26em] uppercase text-gold mb-5">
+            Client Services
           </h4>
-          <ul className="space-y-2.5 text-xs text-graphite">
-            <li>Shipping & Express Delivery</li>
-            <li>30-Day Returns & Exchanges</li>
-            <li>Inclusive Size Guide</li>
-            <li>Fabric Care & Repair</li>
-            <li>Track Your Order</li>
-            <li>Contact Concierge</li>
+          <ul className="space-y-3 text-xs text-ash">
+            <li>Bespoke Alterations</li>
+            <li>White-Glove Delivery</li>
+            <li>Garment Provenance</li>
+            <li>Care & Leather Spa</li>
           </ul>
         </div>
 
         <div className="col-span-2 md:col-span-2 lg:col-span-3">
-          <h4 className="text-[11px] tracking-[0.2em] uppercase font-semibold text-obsidian mb-4">
-            Region & Currency
+          <h4 className="font-crest text-[10px] tracking-[0.26em] uppercase text-gold mb-5">
+            Currency
           </h4>
-          <div className="flex items-center gap-2 text-xs text-graphite mb-3">
-            <Globe className="w-3.5 h-3.5" />
-            <span>Prices update across the entire store</span>
+          <div className="flex items-center gap-2 text-[11px] text-ash mb-3">
+            <Globe className="w-3.5 h-3.5 text-gold" />
+            <span>Global live conversion</span>
           </div>
-          <div className="grid grid-cols-2 gap-2 max-w-[240px]">
+          <div className="grid grid-cols-2 gap-2 max-w-[230px]">
             {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
               <button
                 key={code}
                 type="button"
                 onClick={() => onChangeCurrency(code)}
-                className={`py-2 px-3 text-xs border transition-colors ${
+                className={`py-2 px-3 text-[11px] tracking-wider border transition-colors ${
                   currency === code
-                    ? 'bg-obsidian text-porcelain border-obsidian font-medium'
-                    : 'border-hairline text-obsidian hover:border-obsidian'
+                    ? 'bg-gold text-noir border-gold font-semibold'
+                    : 'border-line text-ivory/80 hover:border-gold'
                 }`}
               >
                 {CURRENCIES[code].label}
@@ -183,23 +181,18 @@ export const NewsletterFooter: React.FC<NewsletterFooterProps> = ({
         </div>
       </div>
 
-      {/* Bottom Legal Bar */}
-      <div className="border-t border-hairline">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-graphite">
-          <p>© {new Date().getFullYear()} KRYZE Fashion House. All rights reserved.</p>
-          <div className="flex items-center gap-5">
-            <span>Privacy Policy</span>
-            <span>Terms of Service</span>
-            <span>Sustainability Report</span>
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              aria-label="Back to top"
-              className="w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-porcelain transition-colors"
-            >
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
-          </div>
+      {/* Bottom Legal */}
+      <div className="border-t border-line">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] tracking-[0.2em] uppercase text-ash">
+          <p>© {new Date().getFullYear()} Maison Kryze. All Rights Reserved.</p>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Return to top"
+            className="w-9 h-9 border border-line flex items-center justify-center text-gold hover:bg-gold hover:text-noir transition-colors"
+          >
+            <ArrowUp className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </footer>
